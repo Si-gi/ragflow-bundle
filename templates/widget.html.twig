@@ -1,0 +1,54 @@
+{#
+    RAGFlow chat widget, driven by the Stimulus controller "si-gi--ragflow-bundle--chat"
+    (assets/src/controller.js). JS and CSS are loaded by the application's asset pipeline
+    (AssetMapper or Webpack Encore) through assets/controllers.json.
+
+    Rendered by {{ ragflow_chat(assistant = null, options = {}) }}.
+    Override it in your app: templates/bundles/SiGiRagflowBundle/widget.html.twig
+    Keep the data-controller, data-*-target and data-action attributes.
+#}
+{% set controller = 'si-gi--ragflow-bundle--chat' %}
+{% set floating = config.mode == 'floating' %}
+
+<div id="{{ widget_id }}"
+     class="rgf rgf--{{ config.mode }}{{ floating ? ' rgf--' ~ config.position : '' }}"
+     data-controller="{{ controller }}"
+     data-{{ controller }}-config-value="{{ config|json_encode }}"
+     data-action="keydown.esc->{{ controller }}#close"
+     style="--rgf-primary: {{ config.primary_color }};">
+
+    {% if floating %}
+        {% block ragflow_launcher %}
+            <button type="button" class="rgf__launcher" data-{{ controller }}-target="launcher" data-action="{{ controller }}#toggle" aria-controls="{{ widget_id }}-panel" aria-expanded="{{ config.open ? 'true' : 'false' }}" aria-label="{{ config.labels.open }}">
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+            </button>
+        {% endblock %}
+    {% endif %}
+
+    <section id="{{ widget_id }}-panel" class="rgf__panel" data-{{ controller }}-target="panel" role="dialog" aria-label="{{ config.title }}"{{ floating and not config.open ? ' hidden' : '' }}>
+        {% block ragflow_header %}
+            <header class="rgf__header">
+                <span class="rgf__title">{{ config.title }}</span>
+                <button type="button" class="rgf__icon-btn" data-action="{{ controller }}#reset" title="{{ config.labels.reset }}" aria-label="{{ config.labels.reset }}">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+                </button>
+                {% if floating %}
+                    <button type="button" class="rgf__icon-btn" data-action="{{ controller }}#toggle" title="{{ config.labels.close }}" aria-label="{{ config.labels.close }}">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+                    </button>
+                {% endif %}
+            </header>
+        {% endblock %}
+
+        <div class="rgf__messages" data-{{ controller }}-target="messages" aria-live="polite"></div>
+
+        {% block ragflow_form %}
+            <form class="rgf__form" data-action="{{ controller }}#submit">
+                <textarea class="rgf__input" data-{{ controller }}-target="input" data-action="keydown->{{ controller }}#keydown input->{{ controller }}#autoGrow" rows="1" placeholder="{{ config.placeholder }}" aria-label="{{ config.placeholder }}" required></textarea>
+                <button type="submit" class="rgf__send" data-{{ controller }}-target="send" aria-label="{{ config.labels.send }}">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5V10l12 2-12 2z"/></svg>
+                </button>
+            </form>
+        {% endblock %}
+    </section>
+</div>

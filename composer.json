@@ -1,0 +1,80 @@
+{
+    "name": "si-gi/ragflow-bundle",
+    "description": "Symfony UX bundle integrating RAGFlow (chat assistants & agents) with a ready-to-use chatbot widget.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": [
+        "ragflow",
+        "symfony",
+        "bundle",
+        "chatbot",
+        "rag",
+        "llm",
+        "widget",
+        "symfony-ux",
+        "stimulus"
+    ],
+    "authors": [
+        {
+            "name": "si-gi",
+            "homepage": "https://github.com/si-gi"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "si-gi/ragflow-client": "^0.1@dev",
+        "symfony/console": "^6.4 || ^7.0 || ^8.0",
+        "symfony/framework-bundle": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-client": "^6.4 || ^7.0 || ^8.0",
+        "symfony/stimulus-bundle": "^2.20 || ^3.0",
+        "symfony/translation": "^6.4 || ^7.0 || ^8.0",
+        "symfony/twig-bundle": "^6.4 || ^7.0 || ^8.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0",
+        "rector/rector": "^2.0",
+        "symfony/asset-mapper": "^6.4 || ^7.0 || ^8.0",
+        "symfony/browser-kit": "^6.4 || ^7.0 || ^8.0",
+        "symfony/css-selector": "^6.4 || ^7.0 || ^8.0",
+        "symfony/security-core": "^6.4 || ^7.0 || ^8.0"
+    },
+    "suggest": {
+        "symfony/asset-mapper": "To load the widget's JS/CSS without a build step",
+        "symfony/webpack-encore-bundle": "To load the widget's JS/CSS with Webpack Encore",
+        "symfony/security-bundle": "To restrict the chatbot to a role (si_gi_ragflow.security.role)"
+    },
+    "autoload": {
+        "psr-4": {
+            "SiGi\\RagflowBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SiGi\\RagflowBundle\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --memory-limit=512M",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "rector": "rector process --dry-run",
+        "rector-fix": "rector process",
+        "qa": [
+            "@cs",
+            "@rector",
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

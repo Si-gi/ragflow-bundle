@@ -1,0 +1,136 @@
+/* RAGFlow chat widget — every rule is scoped under .rgf. Customize via CSS variables. */
+.rgf {
+    --rgf-primary: #2563eb;
+    --rgf-primary-text: #fff;
+    --rgf-bg: #ffffff;
+    --rgf-surface: #f3f4f6;
+    --rgf-text: #111827;
+    --rgf-muted: #6b7280;
+    --rgf-border: #e5e7eb;
+    --rgf-error: #b91c1c;
+    --rgf-radius: 14px;
+    --rgf-width: 380px;
+    --rgf-height: 560px;
+    --rgf-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--rgf-font);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--rgf-text);
+    box-sizing: border-box;
+}
+@media (prefers-color-scheme: dark) {
+    .rgf {
+        --rgf-bg: #111827;
+        --rgf-surface: #1f2937;
+        --rgf-text: #f3f4f6;
+        --rgf-muted: #9ca3af;
+        --rgf-border: #374151;
+        --rgf-error: #fca5a5;
+    }
+}
+.rgf *, .rgf *::before, .rgf *::after { box-sizing: inherit; }
+.rgf [hidden] { display: none !important; }
+
+/* ---- floating mode */
+.rgf--floating { position: fixed; bottom: 20px; z-index: 2147483000; }
+.rgf--bottom-right { right: 20px; }
+.rgf--bottom-left { left: 20px; }
+.rgf__launcher {
+    width: 56px; height: 56px; border: 0; border-radius: 50%;
+    background: var(--rgf-primary); color: var(--rgf-primary-text);
+    display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    transition: transform .15s ease;
+}
+.rgf__launcher:hover { transform: scale(1.06); }
+.rgf__launcher:focus-visible, .rgf button:focus-visible, .rgf__input:focus-visible { outline: 2px solid var(--rgf-primary); outline-offset: 2px; }
+.rgf--floating .rgf__panel {
+    position: absolute; bottom: 72px;
+    width: var(--rgf-width); height: var(--rgf-height);
+    max-height: calc(100vh - 110px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+}
+.rgf--bottom-right .rgf__panel { right: 0; }
+.rgf--bottom-left .rgf__panel { left: 0; }
+
+/* ---- inline mode */
+.rgf--inline { height: 100%; min-height: 420px; }
+.rgf--inline .rgf__panel { height: 100%; }
+
+/* ---- panel */
+.rgf__panel {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--rgf-bg);
+    border: 1px solid var(--rgf-border);
+    border-radius: var(--rgf-radius);
+}
+.rgf__header {
+    display: flex; align-items: center; gap: 4px;
+    padding: 12px 12px 12px 16px;
+    background: var(--rgf-primary); color: var(--rgf-primary-text);
+}
+.rgf__title { flex: 1; font-weight: 600; font-size: 15px; }
+.rgf__icon-btn {
+    border: 0; background: transparent; color: inherit; cursor: pointer;
+    width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
+}
+.rgf__icon-btn:hover { background: rgba(255, 255, 255, .18); }
+
+.rgf__messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.rgf__msg { display: flex; flex-direction: column; max-width: 85%; }
+.rgf__msg--user { align-self: flex-end; align-items: flex-end; }
+.rgf__msg--assistant { align-self: flex-start; }
+.rgf__bubble { padding: 9px 13px; border-radius: 14px; overflow-wrap: anywhere; }
+.rgf__msg--user .rgf__bubble { background: var(--rgf-primary); color: var(--rgf-primary-text); border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.rgf__msg--assistant .rgf__bubble { background: var(--rgf-surface); border-bottom-left-radius: 4px; }
+.rgf__msg--error .rgf__bubble { color: var(--rgf-error); }
+.rgf__bubble p, .rgf__bubble ul, .rgf__bubble ol, .rgf__bubble pre, .rgf__bubble blockquote, .rgf__bubble table { margin: 0 0 8px; }
+.rgf__bubble > :last-child { margin-bottom: 0; }
+.rgf__bubble h1, .rgf__bubble h2, .rgf__bubble h3, .rgf__bubble h4, .rgf__bubble h5, .rgf__bubble h6 { font-size: 1em; font-weight: 600; margin: 10px 0 4px; }
+.rgf__bubble h1, .rgf__bubble h2 { font-size: 1.1em; }
+.rgf__bubble > h1:first-child, .rgf__bubble > h2:first-child, .rgf__bubble > h3:first-child { margin-top: 0; }
+.rgf__bubble ul, .rgf__bubble ol { padding-left: 20px; }
+.rgf__bubble li > ul, .rgf__bubble li > ol { margin: 2px 0; }
+.rgf__bubble blockquote { padding-left: 10px; border-left: 3px solid var(--rgf-border); color: var(--rgf-muted); }
+.rgf__bubble hr { border: 0; border-top: 1px solid var(--rgf-border); margin: 10px 0; }
+.rgf__bubble table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 13px; }
+.rgf__bubble th, .rgf__bubble td { border: 1px solid var(--rgf-border); padding: 4px 8px; text-align: left; }
+.rgf__bubble th { background: rgba(127, 127, 127, .1); }
+.rgf__bubble code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; background: rgba(127, 127, 127, .15); padding: 1px 4px; border-radius: 4px; }
+.rgf__bubble pre { margin: 6px 0; padding: 8px; border-radius: 8px; background: rgba(127, 127, 127, .15); overflow-x: auto; }
+.rgf__bubble pre code { background: none; padding: 0; }
+.rgf__bubble a { color: var(--rgf-primary); }
+
+.rgf__sources { margin-top: 4px; font-size: 12.5px; color: var(--rgf-muted); }
+.rgf__sources summary { cursor: pointer; }
+.rgf__sources ul { margin: 6px 0 0; padding-left: 16px; }
+.rgf__sources li { margin-bottom: 6px; }
+.rgf__sources strong, .rgf__sources a { color: var(--rgf-text); }
+.rgf__sources p { margin: 2px 0 0; }
+
+.rgf__typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+.rgf__typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--rgf-muted); animation: rgf-blink 1.2s infinite ease-in-out; }
+.rgf__typing i:nth-child(2) { animation-delay: .2s; }
+.rgf__typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes rgf-blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+.rgf__form { display: flex; align-items: flex-end; gap: 8px; padding: 10px; border-top: 1px solid var(--rgf-border); }
+.rgf__input {
+    flex: 1; resize: none; max-height: 140px;
+    padding: 9px 12px; border: 1px solid var(--rgf-border); border-radius: 10px;
+    background: var(--rgf-bg); color: var(--rgf-text); font: inherit;
+}
+.rgf__send {
+    flex: none; width: 40px; height: 40px; border: 0; border-radius: 10px; cursor: pointer;
+    background: var(--rgf-primary); color: var(--rgf-primary-text); display: grid; place-items: center;
+}
+.rgf__send:disabled { opacity: .5; cursor: progress; }
+
+@media (max-width: 480px) {
+    .rgf--floating.rgf--open { inset: 0; }
+    .rgf--floating.rgf--open .rgf__launcher { display: none; }
+    .rgf--floating .rgf__panel { position: fixed; inset: 0; width: auto; height: auto; max-height: none; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rgf__launcher, .rgf__typing i { transition: none; animation: none; }
+}

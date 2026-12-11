@@ -1,0 +1,17 @@
+{#
+    Full-page chat (route "si_gi_ragflow_page", e.g. /ragflow/chat/default).
+    It extends the application's base.html.twig, which loads the JS/CSS
+    (importmap('app') or Encore entry tags) as in any Symfony application.
+    Override it in your app: templates/bundles/SiGiRagflowBundle/page.html.twig
+#}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ ragflow_chat_config(assistant).title }}{% endblock %}
+
+{% block body %}
+    <main style="max-width: 860px; height: calc(100vh - 32px); margin: 16px auto;">
+        {% block ragflow_chat %}
+            {{ ragflow_chat(assistant, {mode: 'inline'}) }}
+        {% endblock %}
+    </main>
+{% endblock %}

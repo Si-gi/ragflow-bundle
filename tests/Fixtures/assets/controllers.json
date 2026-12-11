@@ -1,0 +1,14 @@
+{
+    "controllers": {
+        "@si-gi/ragflow-bundle": {
+            "chat": {
+                "enabled": true,
+                "fetch": "eager",
+                "autoimport": {
+                    "@si-gi/ragflow-bundle/src/ragflow-chat.css": true
+                }
+            }
+        }
+    },
+    "entrypoints": []
+}

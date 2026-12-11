@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="widget.title">
+                <source>widget.title</source>
+                <target>Assistant</target>
+            </trans-unit>
+            <trans-unit id="widget.welcome_message">
+                <source>widget.welcome_message</source>
+                <target>Hello! How can I help you?</target>
+            </trans-unit>
+            <trans-unit id="widget.placeholder">
+                <source>widget.placeholder</source>
+                <target>Ask your question…</target>
+            </trans-unit>
+            <trans-unit id="widget.label.open">
+                <source>widget.label.open</source>
+                <target>Open the assistant</target>
+            </trans-unit>
+            <trans-unit id="widget.label.close">
+                <source>widget.label.close</source>
+                <target>Close</target>
+            </trans-unit>
+            <trans-unit id="widget.label.reset">
+                <source>widget.label.reset</source>
+                <target>New conversation</target>
+            </trans-unit>
+            <trans-unit id="widget.label.send">
+                <source>widget.label.send</source>
+                <target>Send</target>
+            </trans-unit>
+            <trans-unit id="widget.label.sources">
+                <source>widget.label.sources</source>
+                <target>Sources</target>
+            </trans-unit>
+            <trans-unit id="widget.label.error">
+                <source>widget.label.error</source>
+                <target>An error occurred.</target>
+            </trans-unit>
+            <trans-unit id="widget.label.no_answer">
+                <source>widget.label.no_answer</source>
+                <target>No answer was received.</target>
+            </trans-unit>
+            <trans-unit id="error.unavailable">
+                <source>error.unavailable</source>
+                <target>The service is temporarily unavailable.</target>
+            </trans-unit>
+            <trans-unit id="error.empty_question">
+                <source>error.empty_question</source>
+                <target>The question is empty.</target>
+            </trans-unit>
+            <trans-unit id="error.question_too_long">
+                <source>error.question_too_long</source>
+                <target>The question is too long (%max% characters max).</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
